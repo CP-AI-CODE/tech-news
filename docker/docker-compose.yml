@@ -1,0 +1,69 @@
+services:
+  arxiv-hot-rss:
+    build:
+      context: ../services/arxiv-hot-rss
+    container_name: arxiv-hot-rss
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Shanghai
+      - PORT=8765
+      - MAX_PAPERS_PER_CATEGORY=20
+      - MAX_ITEMS=30
+      - CACHE_TTL_SECONDS=21600
+    ports:
+      - "127.0.0.1:8765:8765"
+
+  trendradar:
+    image: wantcat/trendradar:latest
+    container_name: trendradar
+    restart: unless-stopped
+    depends_on:
+      - arxiv-hot-rss
+    ports:
+      - "127.0.0.1:${WEBSERVER_PORT:-8080}:${WEBSERVER_PORT:-8080}"
+    volumes:
+      - ../config:/app/config:ro
+      - ../output:/app/output
+    environment:
+      - TZ=Asia/Shanghai
+      - WEBSERVER_PORT=${WEBSERVER_PORT:-8080}
+      - FEISHU_WEBHOOK_URL=${FEISHU_WEBHOOK_URL:-}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+      - DINGTALK_WEBHOOK_URL=${DINGTALK_WEBHOOK_URL:-}
+      - WEWORK_WEBHOOK_URL=${WEWORK_WEBHOOK_URL:-}
+      - WEWORK_MSG_TYPE=${WEWORK_MSG_TYPE:-}
+      - EMAIL_FROM=${EMAIL_FROM:-}
+      - EMAIL_PASSWORD=${EMAIL_PASSWORD:-}
+      - EMAIL_TO=${EMAIL_TO:-}
+      - EMAIL_SMTP_SERVER=${EMAIL_SMTP_SERVER:-}
+      - EMAIL_SMTP_PORT=${EMAIL_SMTP_PORT:-}
+      - NTFY_SERVER_URL=${NTFY_SERVER_URL:-https://ntfy.sh}
+      - NTFY_TOPIC=${NTFY_TOPIC:-}
+      - NTFY_TOKEN=${NTFY_TOKEN:-}
+      - BARK_URL=${BARK_URL:-}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-}
+      - GENERIC_WEBHOOK_URL=${GENERIC_WEBHOOK_URL:-}
+      - GENERIC_WEBHOOK_TEMPLATE=${GENERIC_WEBHOOK_TEMPLATE:-}
+      - AI_ANALYSIS_ENABLED=${AI_ANALYSIS_ENABLED:-}
+      - AI_API_KEY=${AI_API_KEY:-}
+      - AI_MODEL=${AI_MODEL:-}
+      - AI_API_BASE=${AI_API_BASE:-}
+      - CRON_SCHEDULE=${CRON_SCHEDULE:-0 8,20 * * *}
+      - RUN_MODE=${RUN_MODE:-cron}
+      - IMMEDIATE_RUN=${IMMEDIATE_RUN:-true}
+
+  trendradar-mcp:
+    image: wantcat/trendradar-mcp:latest
+    container_name: trendradar-mcp
+    restart: unless-stopped
+    profiles:
+      - mcp
+    ports:
+      - "${MCP_HOST:-127.0.0.1}:${MCP_PORT:-3333}:3333"
+    volumes:
+      - ../config:/app/config:ro
+      - ../output:/app/output
+    environment:
+      - TZ=Asia/Shanghai
+      - MCP_PORT=${MCP_PORT:-3333}

@@ -1,0 +1,63 @@
+# TrendRadar 科技新闻关键词配置。
+# 默认用关键词模式，保证没有 AI API Key 时也能跑；如果你改成 filter.method=ai，
+# 则这个文件仍可作为人工兜底参考。
+
+[GLOBAL_FILTER]
+震惊
+彩票
+博彩
+娱乐圈
+明星
+网红
+带货
+
+[WORD_GROUPS]
+
+[AI 与大模型]
+/\bAI\b|\bLLM\b|大模型|人工智能|生成式 AI|多模态|Agent|智能体|推理模型|模型训练|模型推理|RAG|向量数据库/ => AI 与大模型
+
+[AI 公司与官方动态]
+/\bOpenAI\b|\bChatGPT\b|\bSora\b|\bAnthropic\b|\bClaude\b|\bDeepMind\b|\bGemini\b|\bHugging Face\b|\bMeta AI\b|\bDeepSeek\b|\bQwen\b|\b通义千问\b|\bKimi\b|\bMiniMax\b|\bGLM\b/ => AI 公司
+
+[AI Infra 与算力]
+/\bNVIDIA\b|英伟达|\bGPU\b|\bCUDA\b|\bAMD\b|\bTPU\b|推理加速|训练集群|算力|数据中心|AI Infra|模型部署|vLLM|TensorRT|Triton/ => AI Infra
+
+[芯片与半导体]
+芯片
+半导体
+光刻机
+先进封装
+台积电
+三星电子
+海思
+昇腾
+寒武纪
+RISC-V
+
+[开发者与开源]
+/\bGitHub\b|\bLinux\b|开源|编程语言|开发者工具|数据库|PostgreSQL|MySQL|Redis|SQLite|Kubernetes|Docker|Rust|Python|TypeScript|Go\b/ => 开发者与开源
+
+[安全]
+安全漏洞
+网络安全
+供应链攻击
+勒索软件
+数据泄露
+CVE
+
+[机器人与自动驾驶]
+机器人
+具身智能
+自动驾驶
+无人驾驶
+智驾
+特斯拉
+Waymo
+宇树
+Figure AI
+
+[科技公司与产业]
+/\bApple\b|苹果|\bMicrosoft\b|微软|\bGoogle\b|谷歌|\bAmazon\b|亚马逊|\bMeta\b|华为|字节跳动|腾讯|阿里|百度|小米/ => 科技公司
+
+[论文与研究]
+/\barXiv\b|论文|研究人员|benchmark|SOTA|数据集|扩散模型|Transformer|强化学习|NLP|机器学习|深度学习/ => 论文研究

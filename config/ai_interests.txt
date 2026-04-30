@@ -1,0 +1,18 @@
+# TrendRadar AI 兴趣描述文件。
+# 当你把 config.yaml 里的 filter.method 改成 "ai"，并在 docker/.env 填好 AI_API_KEY 后，
+# TrendRadar 会用这份自然语言偏好来筛选和归类新闻。
+
+下面是我要关注的科技新闻方向，按优先级从高到低排列：
+
+1. AI、LLM、Agent、推理模型、多模态、RAG、模型部署、AI Infra、推理加速、训练效率、GPU/TPU、数据中心和开源模型生态。
+2. OpenAI、Anthropic、Google DeepMind、Hugging Face、Meta AI、DeepSeek、Qwen、Kimi、MiniMax、GLM 等官方博客、模型发布、API 变化、产品路线和生态策略。
+3. Hacker News 高讨论度技术话题，包括工程实践、开发者工具、开源项目、数据库、编程语言、云基础设施、安全漏洞和创业公司技术动态。
+4. The Verge、TechCrunch、Ars Technica、Wired 中与消费科技、平台战略、AI 产品、芯片、云计算、机器人、自动驾驶相关的产业新闻。
+5. MIT Technology Review、IEEE Spectrum 中具有技术深度的研究解读、工程突破、长期趋势和风险分析。
+6. 36氪、量子位、机器之心中的国内 AI 公司、模型、芯片、云服务、机器人、自动驾驶、融资和产业政策动态。
+7. arXiv cs.AI、cs.CL、cs.LG 中被开发者或 HN 讨论的论文，优先关注有代码、有工程影响、能改变产品形态或基础设施成本的工作。
+
+降低优先级：
+- 手机导购、纯消费电子评测、泛商业融资通稿、营销软文、标题党。
+- 没有技术细节的公司公关稿。
+- 明星娱乐、社会猎奇、泛财经短线情绪。

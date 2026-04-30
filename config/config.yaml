@@ -1,0 +1,230 @@
+# TrendRadar 本机科技新闻采集器配置。
+# 本文件将 TrendRadar 定位为“科技新闻 RSS 聚合 + 关键词/可选 AI 筛选 + 本地报告/推送”。
+# 默认关闭泛娱乐热榜，只保留用户指定的科技信息源；arXiv 热门论文由本项目内置的
+# arxiv-hot-rss 本地服务生成，再通过 RSS 接入 TrendRadar。
+
+app:
+  timezone: "Asia/Shanghai"
+  show_version_update: true
+
+schedule:
+  enabled: false
+  preset: "custom"
+
+platforms:
+  enabled: false
+  sources: []
+
+rss:
+  enabled: true
+  freshness_filter:
+    enabled: true
+    max_age_days: 1
+  feeds:
+    - id: "hacker-news"
+      name: "Hacker News Top"
+      url: "https://hnrss.org/frontpage"
+
+    - id: "the-verge"
+      name: "The Verge"
+      url: "https://www.theverge.com/rss/index.xml"
+
+    - id: "techcrunch"
+      name: "TechCrunch"
+      url: "https://techcrunch.com/feed/"
+
+    - id: "ars-technica"
+      name: "Ars Technica"
+      url: "https://feeds.arstechnica.com/arstechnica/index"
+
+    - id: "wired"
+      name: "Wired"
+      url: "https://www.wired.com/feed/rss"
+
+    - id: "mit-tech-review"
+      name: "MIT Technology Review"
+      url: "https://www.technologyreview.com/feed/"
+
+    - id: "ieee-spectrum"
+      name: "IEEE Spectrum"
+      url: "https://spectrum.ieee.org/rss/fulltext"
+
+    - id: "36kr"
+      name: "36氪"
+      url: "https://36kr.com/feed"
+
+    - id: "qbitai"
+      name: "量子位"
+      url: "https://www.qbitai.com/feed"
+
+    - id: "jiqizhixin"
+      name: "机器之心"
+      url: "http://arxiv-hot-rss:8765/jiqizhixin.xml"
+
+    - id: "anthropic"
+      name: "Anthropic"
+      url: "http://arxiv-hot-rss:8765/anthropic.xml"
+
+    - id: "openai"
+      name: "OpenAI"
+      url: "https://openai.com/news/rss.xml"
+
+    - id: "google-deepmind"
+      name: "Google DeepMind"
+      url: "http://arxiv-hot-rss:8765/deepmind.xml"
+
+    - id: "huggingface"
+      name: "Hugging Face"
+      url: "https://huggingface.co/blog/feed.xml"
+
+    - id: "arxiv-hot"
+      name: "arXiv AI/CL/LG Hot by HN"
+      url: "http://arxiv-hot-rss:8765/arxiv-hot.xml"
+
+report:
+  mode: "daily"
+  display_mode: "platform"
+  sort_by_position_first: false
+  rank_threshold: 5
+  max_news_per_keyword: 0
+
+filter:
+  method: "keyword"
+  priority_sort_enabled: true
+
+ai_filter:
+  batch_size: 200
+  batch_interval: 2
+  min_score: 0.65
+  reclassify_threshold: 0.6
+  prompt_file: "ai_filter/prompt.txt"
+  extract_prompt_file: "ai_filter/extract_prompt.txt"
+  update_tags_prompt_file: "ai_filter/update_tags_prompt.txt"
+
+display:
+  region_order:
+    - rss
+    - hotlist
+    - new_items
+    - standalone
+    - ai_analysis
+  regions:
+    hotlist: false
+    new_items: true
+    rss: true
+    standalone: false
+    ai_analysis: false
+  standalone:
+    platforms: []
+    rss_feeds:
+      - "hacker-news"
+      - "arxiv-hot"
+    max_items: 30
+
+notification:
+  enabled: true
+  channels:
+    feishu:
+      webhook_url: ""
+    dingtalk:
+      webhook_url: ""
+    wework:
+      webhook_url: ""
+      msg_type: "markdown"
+    telegram:
+      bot_token: ""
+      chat_id: ""
+    email:
+      from: ""
+      password: ""
+      to: ""
+      smtp_server: ""
+      smtp_port: ""
+    ntfy:
+      server_url: "https://ntfy.sh"
+      topic: ""
+      token: ""
+    bark:
+      url: ""
+    slack:
+      webhook_url: ""
+    generic_webhook:
+      webhook_url: ""
+      payload_template: ""
+
+storage:
+  backend: "local"
+  formats:
+    sqlite: true
+    txt: true
+    html: true
+  local:
+    data_dir: "output"
+    retention_days: 30
+  remote:
+    retention_days: 0
+    endpoint_url: ""
+    bucket_name: ""
+    access_key_id: ""
+    secret_access_key: ""
+    region: ""
+  pull:
+    enabled: false
+    days: 7
+
+ai:
+  model: "deepseek/deepseek-chat"
+  api_key: ""
+  api_base: ""
+  timeout: 120
+  temperature: 1.0
+  max_tokens: 5000
+  num_retries: 1
+  fallback_models: []
+
+ai_analysis:
+  enabled: false
+  language: "Chinese"
+  prompt_file: "ai_analysis_prompt.txt"
+  mode: "follow_report"
+  max_news_for_analysis: 80
+  include_rss: true
+  include_standalone: true
+  include_rank_timeline: false
+
+ai_translation:
+  enabled: false
+  language: "中文"
+  prompt_file: "ai_translation_prompt.txt"
+  scope:
+    hotlist: false
+    rss: true
+    standalone: true
+
+advanced:
+  debug: false
+  version_check_url: "https://raw.githubusercontent.com/sansan0/TrendRadar/refs/heads/master/version"
+  mcp_version_check_url: "https://raw.githubusercontent.com/sansan0/TrendRadar/refs/heads/master/version_mcp"
+  configs_version_check_url: "https://raw.githubusercontent.com/sansan0/TrendRadar/refs/heads/master/version_configs"
+  crawler:
+    request_interval: 2000
+    use_proxy: false
+    default_proxy: "http://127.0.0.1:10801"
+  rss:
+    request_interval: 1000
+    timeout: 90
+    use_proxy: false
+    proxy_url: ""
+  weight:
+    rank: 0.6
+    frequency: 0.3
+    hotness: 0.1
+  max_accounts_per_channel: 3
+  batch_size:
+    default: 4000
+    dingtalk: 20000
+    feishu: 30000
+    bark: 4000
+    slack: 4000
+    batch_send_interval: 3
+    feishu_message_separator: "━━━━━━━━━━━━━━━━"
